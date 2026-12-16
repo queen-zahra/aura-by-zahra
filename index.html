@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura by Zahra - Fragrance Only 👑</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#FFF8E7;color:#111;text-align:center;padding-bottom:120px}
+header{background:#000;color:#fff;padding:28px 15px 20px;border-bottom:3px solid #D4AF37}
+header h1{font-size:36px;margin:0;letter-spacing:3px}
+header h1 span{color:#D4AF37}
+header p{color:#D4AF37;margin:8px 0 0;font-size:12px;letter-spacing:1px}
+.hero{background:#000;color:#fff;padding:0 15px 22px}
+.hero h2{color:#D4AF37;font-size:22px;margin:0}
+.hero p{color:#ddd;font-size:14px}
+.btn{display:inline-block;background:#D4AF37;color:#000;padding:13px 26px;border-radius:30px;font-weight:800;text-decoration:none;margin-top:12px}
+.cats{position:sticky;top:0;z-index:50;background:#FFF8E7;padding:12px 10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid #E8D9A8}
+.cat-btn{background:#fff;border:1.5px solid #D4AF37;color:#000;padding:9px 16px;border-radius:25px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:13px}
+.cat-btn.active{background:#000;color:#D4AF37;border-color:#000}
+.section-title{font-size:23px;font-weight:900;text-align:left;padding:22px 14px 4px}
+.section-title span{color:#B8962E}
+.section-sub{font-size:13px;color:#666;text-align:left;padding:0 14px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.prod{background:#fff;border:1.5px solid #D4AF37;border-radius:16px;overflow:hidden;padding:0 0 12px}
+.prod img{width:100%;height:180px;object-fit:cover;display:block}
+.prod .desc{font-size:12px;color:#666;line-height:1.4;margin:4px 10px 6px;min-height:32px}
+.prod h3{font-size:14px;margin:10px 8px 4px;line-height:1.3;min-height:36px}
+.prod .price{color:#B8962E;font-size:16px;font-weight:900;margin:4px 0}
+.prod .old{color:#999;text-decoration:line-through;font-size:12px;font-weight:400}
+.qty{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px 0}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #D4AF37;background:#FFF8E7;font-weight:900;cursor:pointer;font-size:16px}
+.add-btn{background:#000;color:#D4AF37;border:none;padding:10px 14px;border-radius:25px;font-weight:800;cursor:pointer;width:calc(100% - 20px);margin:0 10px}
+.badge{background:#D4AF37;color:#000;font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:8px}
+.reviews,.pay-box,.notfound{background:#fff;border-top:2px solid #D4AF37;padding:25px 15px;margin-top:25px}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.review-card{border:1.5px solid #D4AF37;border-radius:14px;padding:12px;background:#FFF8E7}
+.review-card img{width:100%;border-radius:10px}
+.wa-float{position:fixed;right:15px;bottom:130px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:100}
+.opay-btn{background:#00A859;color:#fff;border:none;padding:12px 20px;border-radius:25px;font-weight:800;cursor:pointer;width:100%;margin-bottom:10px}
+.wa-checkout-btn{background:#25D366;color:#fff;border:none;padding:12px 20px;border-radius:25px;font-weight:800;cursor:pointer;width:100%}
+footer{background:#000;color:#D4AF37;padding:20px;font-size:13px}
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#000;color:#D4AF37;padding:12px 20px;border-radius:25px;border:1.5px solid #D4AF37;display:none;z-index:999;font-weight:700}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+#welcomeBox{animation:popIn .5s ease forwards}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;z-index:200;box-shadow:0 -3px 15px rgba(0,0,0,0.3);cursor:pointer;border-top:2px solid #D4AF37}
+.cart-bar b{font-size:16px}
+.cart-bar span{background:#D4AF37;color:#000;padding:5px 12px;border-radius:20px;font-weight:800}
+.cart-bar small{color:#FFE98A}
+.cart-box{position:fixed;top:0;right:-100%;width:100%;max-width:420px;height:100%;background:#FFF8E7;z-index:300;transition:0.35s;box-shadow:-5px 0 20px rgba(0,0,0,0.3);display:flex;flex-direction:column}
+.cart-box.open{right:0}
+.cartHead{background:#000;color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.cartHead h3{color:#D4AF37;font-size:20px;margin:0}
+.cartHead button{background:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;z-index:250}
+#overlay.show{display:block}
+.fly{position:fixed;width:80px;height:80px;border-radius:12px;object-fit:cover;z-index:999;transition:all .8s ease;pointer-events:none;border:2px solid #D4AF37}
+.cartItem{background:#fff;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;margin-bottom:12px;border:1px solid #E8DCC3}
+.cartItem img{width:65px;height:65px;object-fit:cover;border-radius:10px}
+.cartItemInfo{flex:1;text-align:left}
+.cartItemInfo b{font-size:13px;display:block}
+.cartItemInfo small{color:#777}
+</style></head><body><div id="toast"></div>
+<header><h1>AURA <span>BY ZAHRA</span> 👑</h1><p>FRAGRANCE ONLY • HIS POWER. HER GRACE. YOUR ROYALTY</p></header>
+<div class="hero"><h2>THE ULTIMATE CONFIDENCE BOOSTER ✨</h2><p>Where every Royal finds their glow. Explore and treat yourself, you deserve it ❤️</p><a class="btn" href="#shop">Shop Your Favourites 👑</a></div>
+<div style="padding:12px;background:#FFF8E7;position:sticky;top:0;z-index:60">
+<input id="searchInput" oninput="searchProd()" placeholder="Search perfume... e.g Yara, Mousuf, Asad" style="width:100%;padding:13px 16px;border-radius:25px;border:1.5px solid #D4AF37;font-size:14px;outline:none;background:#fff">
+</div>
+<div class="cats" id="shop">
+<button class="cat-btn active" onclick="filterCat('all',this)">All</button>
+<button class="cat-btn" onclick="filterCat('perfumes',this)">👑 Perfumes</button>
+<button class="cat-btn" onclick="filterCat('bodyspray',this)">🧴 Body Spray</button>
+<button class="cat-btn" onclick="filterCat('rollons',this)">🌀 Roll Ons</button>
+<button class="cat-btn" onclick="filterCat('penperf',this)">🖊️ Pen Perf</button>
+<button class="cat-btn" onclick="filterCat('combos',this)">✨ Combos</button>
+</div>
+<div class="section-title">👑 <span>PERFUMES</span></div><div class="section-sub">Luxury scents that announce you before you speak</div>
+<div class="grid">
+<div class="prod" data-category="perfumes"><img src="photo2.jpg"><span class="badge">BEST SELLER</span><h3>ASAD - 200ml</h3><p class="desc">Bold, warm and powerful. A masculine scent for confident men. Best for evenings, events and special occasions.</p><div class="price">NGN 5,000 <span class="old">NGN 6,500</span></div><div class="qty"><button onclick="changeQty('q2',-1)">-</button><span id="q2">1</span><button onclick="changeQty('q2',1)">+</button></div><button class="add-btn" onclick="addToCart('ASAD - 200ml',5000,'q2',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="reef-volcano.jpg"><h3>REEF VOLCANO - 200ml</h3><p class="desc">Fresh, clean and luxurious. A premium unisex scent that lasts all day. Best for daily wear and important meetings.</p><div class="price">NGN 65,000</div><div class="qty"><button onclick="changeQty('q6',-1)">-</button><span id="q6">1</span><button onclick="changeQty('q6',1)">+</button></div><button class="add-btn" onclick="addToCart('REEF VOLCANO - 200ml',65000,'q6',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="reef33.jpg"><h3>REEF 33</h3><p class="desc">Soft, elegant and long-lasting. A refined scent for both men and women who love a clean, classy fragrance.</p><div class="price">NGN 65,000</div><div class="qty"><button onclick="changeQty('q7',-1)">-</button><span id="q7">1</span><button onclick="changeQty('q7',1)">+</button></div><button class="add-btn" onclick="addToCart('REEF 33',65000,'q7',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="lamsat-harir.jpg"><h3>LAMSAT HARIR</h3><p class="desc">Sweet, soft and romantic. A feminine scent with a smooth, silky feel. Best for dates, weddings and special moments.</p><div class="price">NGN 15,000</div><div class="qty"><button onclick="changeQty('q8',-1)">-</button><span id="q8">1</span><button onclick="changeQty('q8',1)">+</button></div><button class="add-btn" onclick="addToCart('LAMSAT HARIR',15000,'q8',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="imperio-essence.jpg"><h3>IMPERIO WAY - ESSENCE</h3><p class="desc">Light, fresh and energising. A clean everyday scent for men and women who love simplicity.</p><div class="price">NGN 3,500</div><div class="qty"><button onclick="changeQty('q9',-1)">-</button><span id="q9">1</span><button onclick="changeQty('q9',1)">+</button></div><button class="add-btn" onclick="addToCart('IMPERIO WAY - ESSENCE',3500,'q9',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="imperio-parfum.jpg"><h3>IMPERIO WAY - PARFUM</h3><p class="desc">Rich, deep and long-lasting. A stronger version for those who want their scent to stay all day.</p><div class="price">NGN 3,500</div><div class="qty"><button onclick="changeQty('q10',-1)">-</button><span id="q10">1</span><button onclick="changeQty('q10',1)">+</button></div><button class="add-btn" onclick="addToCart('IMPERIO WAY - PARFUM',3500,'q10',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="imperio-forever.jpg"><h3>IMPERIO WAY - FOREVER</h3><p class="desc">Warm, sweet and memorable. A comforting scent for daily wear and evenings out.</p><div class="price">NGN 3,500</div><div class="qty"><button onclick="changeQty('q11',-1)">-</button><span id="q11">1</span><button onclick="changeQty('q11',1)">+</button></div><button class="add-btn" onclick="addToCart('IMPERIO WAY - FOREVER',3500,'q11',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="hayati-blue.jpg"><h3>HAYATI - BLUE</h3><p class="desc">Cool, fresh and calming. A clean masculine scent. Best for office, school and daily wear.</p><div class="price">NGN 4,500</div><div class="qty"><button onclick="changeQty('q12',-1)">-</button><span id="q12">1</span><button onclick="changeQty('q12',1)">+</button></div><button class="add-btn" onclick="addToCart('HAYATI - BLUE',4500,'q12',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="hayati-pink.jpg"><h3>HAYATI - PINK</h3><p class="desc">Sweet, soft and feminine. A lovely scent for women who love a gentle, pretty fragrance.</p><div class="price">NGN 4,500</div><div class="qty"><button onclick="changeQty('q13',-1)">-</button><span id="q13">1</span><button onclick="changeQty('q13',1)">+</button></div><button class="add-btn" onclick="addToCart('HAYATI - PINK',4500,'q13',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="hayati-black.jpg"><h3>HAYATI - BLACK</h3><p class="desc">Deep, bold and mysterious. A strong scent for men who want to stand out at night.</p><div class="price">NGN 4,500</div><div class="qty"><button onclick="changeQty('q14',-1)">-</button><span id="q14">1</span><button onclick="changeQty('q14',1)">+</button></div><button class="add-btn" onclick="addToCart('HAYATI - BLACK',4500,'q14',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="mousuf-vanilla.jpg"><h3>MOUSUF - MUSK VANILLA</h3><p class="desc">Sweet vanilla with soft musk. Warm and comforting. Best for women and for evening wear.</p><div class="price">NGN 4,500</div><div class="qty"><button onclick="changeQty('q15',-1)">-</button><span id="q15">1</span><button onclick="changeQty('q15',1)">+</button></div><button class="add-btn" onclick="addToCart('MOUSUF - MUSK VANILLA',4500,'q15',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="mousuf-ramadi.jpg"><h3>MOUSUF - RAMADI</h3><p class="desc">Warm, woody and elegant. A balanced unisex scent that works for day and night.</p><div class="price">NGN 4,500</div><div class="qty"><button onclick="changeQty('q16',-1)">-</button><span id="q16">1</span><button onclick="changeQty('q16',1)">+</button></div><button class="add-btn" onclick="addToCart('MOUSUF - RAMADI',4500,'q16',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="mousuf-wardi.jpg"><h3>MOUSUF - WARDI</h3><p class="desc">Sweet rose with a soft floral touch. Romantic and feminine. Best for dates and special occasions.</p><div class="price">NGN 4,500</div><div class="qty"><button onclick="changeQty('q17',-1)">-</button><span id="q17">1</span><button onclick="changeQty('q17',1)">+</button></div><button class="add-btn" onclick="addToCart('MOUSUF - WARDI',4500,'q17',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="mousuf-brown.jpg"><h3>MOUSUF - BROWN</h3><p class="desc">Deep, warm and rich. A strong, long-lasting scent for lovers of oud and amber.</p><div class="price">NGN 4,500</div><div class="qty"><button onclick="changeQty('q18',-1)">-</button><span id="q18">1</span><button onclick="changeQty('q18',1)">+</button></div><button class="add-btn" onclick="addToCart('MOUSUF - BROWN',4500,'q18',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="perfumes"><img src="mousuf-set.jpg"><h3>MOUSUF SET - 4 IN 1</h3><p class="desc">Four different Mousuf scents in one set. Perfect for trying different moods or for gifting someone special.</p><div class="price">NGN 11,000</div><div class="qty"><button onclick="changeQty('q19',-1)">-</button><span id="q19">1</span><button onclick="changeQty('q19',1)">+</button></div><button class="add-btn" onclick="addToCart('MOUSUF SET - 4 IN 1',11000,'q19',this)">ADD TO CART 👑</button></div>
+</div>
+<div class="section-title">🧴 <span>BODY SPRAY</span></div><div class="section-sub">Fresh all day, everyday spray</div>
+<div class="grid">
+<div class="prod" data-category="bodyspray"><img src="photo1.jpg"><h3>OUD + MOUSUF - 200ml</h3><p class="desc">A rich blend of oud and musk. Warm, sweet and long-lasting. Best for daily freshness with a luxury feel.</p><div class="price">NGN 7,500</div><div class="qty"><button onclick="changeQty('q1',-1)">-</button><span id="q1">1</span><button onclick="changeQty('q1',1)">+</button></div><button class="add-btn" onclick="addToCart('OUD + MOUSUF - 200ml',7500,'q1',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="bodyspray"><img src="photo4.jpg"><h3>QAED AL FURSAN - 90ml</h3><p class="desc">Fresh, sweet and youthful. A popular everyday spray for men and women.</p><div class="price">NGN 3,600</div><div class="qty"><button onclick="changeQty('q4',-1)">-</button><span id="q4">1</span><button onclick="changeQty('q4',1)">+</button></div><button class="add-btn" onclick="addToCart('QAED AL FURSAN - 90ml',3600,'q4',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="bodyspray"><img src="qaed2pcs.jpg"><h3>QAED AL FURSAN - 2PCS Pack</h3><p class="desc">Two bottles of your favourite fresh scent. Perfect for home and bag, or for sharing.</p><div class="price">NGN 10,000</div><div class="qty"><button onclick="changeQty('q5',-1)">-</button><span id="q5">1</span><button onclick="changeQty('q5',1)">+</button></div><button class="add-btn" onclick="addToCart('QAED AL FURSAN - 2PCS Pack',10000,'q5',this)">ADD TO CART 👑</button></div>
+</div>
+<div class="section-title">🌀 <span>ROLL ONS</span></div><div class="section-sub">Stay dry and fresh all day — everyday confidence</div>
+<div class="grid">
+<div class="prod" data-category="rollons"><img src="24k-rollon.jpg"><span class="badge">NEW</span><h3>24K ROLL-ON</h3><p class="desc">Luxury in a roll-on. Long-lasting freshness with a rich, classy scent. For Royals who want to smell expensive all day.</p><div class="price">NGN 2,500</div><div class="qty"><button onclick="changeQty('q22',-1)">-</button><span id="q22">1</span><button onclick="changeQty('q22',1)">+</button></div><button class="add-btn" onclick="addToCart('24K ROLL-ON',2500,'q22',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="rollons"><img src="nivea-men.jpg"><span class="badge">FOR HIM</span><h3>NIVEA MEN ROLL-ON - DRY IMPACT / COOL KICK / DRY FRESH</h3><p class="desc">For men. Stay dry and fresh all day. No stains, no stress. Choose Dry Impact, Cool Kick or Dry Fresh on WhatsApp.</p><div class="price">NGN 3,000</div><div class="qty"><button onclick="changeQty('q21',-1)">-</button><span id="q21">1</span><button onclick="changeQty('q21',1)">+</button></div><button class="add-btn" onclick="addToCart('NIVEA MEN ROLL-ON',3000,'q21',this)">ADD TO CART 👑</button></div>
+<div class="prod" data-category="rollons"><img src="nivea-mix.jpg"><span class="badge">FOR HER</span><h3>NIVEA ROLL-ON - DRY IMPACT / DRY COMFORT / BLACK & WHITE / PEARL & BEAUTY</h3><p class="desc">For women. Soft, fresh and dry all day. Choose Dry Impact, Dry Comfort, Black & White or Pearl & Beauty on WhatsApp.</p><div class="price">NGN 3,000</div><div class="qty"><button onclick="changeQty('q23',-1)">-</button><span id="q23">1</span><button onclick="changeQty('q23',1)">+</button></div><button class="add-btn" onclick="addToCart('NIVEA ROLL-ON',3000,'q23',this)">ADD TO CART 👑</button></div>
+</div>
+<div class="section-title">🖊️ <span>PEN PERF</span></div><div class="section-sub">Pocket luxury, carry your scent everywhere</div>
+<div class="grid">
+<div class="prod" data-category="penperf"><img src="pen-perf.jpg"><h3>PEN PERF - YARA / MOUSUF / HAYAATI / NOW / HARAMAIN / AMEERAT / CLUB DE NUIT</h3><p class="desc">Pocket-size luxury in 7 scents - Yara, Mousuf, Hayaati, Now, Haramain, Ameerat, Club de Nuit. Small, affordable and easy to carry everywhere.</p><div class="price">NGN 1,500</div><div class="qty"><button onclick="changeQty('q20',-1)">-</button><span id="q20">1</span><button onclick="changeQty('q20',1)">+</button></div><button class="add-btn" onclick="addToCart('PEN PERF',1500,'q20',this)">ADD TO CART 👑</button></div>
+</div>
+<div class="section-title">✨ <span>COMBOS</span></div><div class="section-sub">Perfume + Body Spray, best value for Royals</div>
+<div class="grid">
+<div class="prod" data-category="combos"><img src="photo3.jpg"><span class="badge">BEST VALUE</span><h3>ULTIMATE ROYALS COMBO - Perfume + Body Spray</h3><p class="desc">Perfume + Body Spray together. A complete set for a full day of freshness and confidence. Best value for Royals.</p><div class="price">NGN 15,400 <span class="old">NGN 18,000</span></div><div class="qty"><button onclick="changeQty('q3',-1)">-</button><span id="q3">1</span><button onclick="changeQty('q3',1)">+</button></div><button class="add-btn" onclick="addToCart('ULTIMATE ROYALS COMBO',15400,'q3',this)">ADD TO CART 👑</button></div>
+</div>
+<div id="noResult" style="display:none;padding:20px">No product for this category yet 👑</div>
+<div class="notfound"><div style="font-size:40px">🔍✨</div><h2 style="color:#B8962E;font-size:24px">Looking For A Scent You Can't Find?</h2><p><span style="color:#B8962E">No stress Just send the name.</span></p><p><a class="btn" style="animation:pulse 1.5s infinite" href="https://wa.me/2348068075351?text=Hi%20Aura%20by%20Zahra%2C%20I%20didn%27t%20find%20my%20preferred%20scent.%20I%20want%20to%20ask%20for%20it">✨ Request Your Scent Now ✨</a></p></div>
+<div class="reviews"><h2 style="font-size:26px">What Our Royals Say 👑</h2><p style="color:#64748b">Real chats, real love, no filter — 6 Verified Royals</p><div class="review-grid">
+<div class="review-card"><img src="review1.jpg"><div style="color:#D4AF37">⭐⭐⭐⭐⭐</div><p style="font-size:13px"><b>Verified Royal</b> — "I really love the perfume 😍"</p></div>
+<div class="review-card"><img src="review2.jpg"><div style="color:#D4AF37">⭐⭐⭐⭐⭐</div><p style="font-size:13px"><b>Verified Royal</b> — "The perfume is very nice 😊"</p></div>
+<div class="review-card"><img src="review3.jpg"><div style="color:#D4AF37">⭐⭐⭐⭐⭐</div><p style="font-size:13px"><b>Verified Royal</b> — "Your PEF are nice 😊"</p></div>
+<div class="review-card"><img src="review4.jpg"><div style="color:#D4AF37">⭐⭐⭐⭐⭐</div><p style="font-size:13px"><b>Verified Royal</b> — "Gaskiya this is giving 💯 I love it already!"</p></div>
+<div class="review-card"><img src="review5.jpg"><div style="color:#D4AF37">⭐⭐⭐⭐⭐</div><p style="font-size:13px"><b>Verified Royal</b> — "My man said I smell yummy 😋 I'm obsessed"</p></div>
+<div class="review-card"><img src="review6.jpg"><div style="color:#D4AF37">⭐⭐⭐⭐⭐</div><p style="font-size:13px"><b>Verified Royal</b> — "If I pass, people go dey ask me which pef I dey use. I want two!"</p></div>
+</div><br><a class="btn" href="https://wa.me/2348068075351">Shop Your Scent Now</a></div>
+<div class="pay-box"><h2 style="color:#B8962E">How To Pay 👑</h2><p>Pay with OPay — fast & easy. No need to type long number.</p><div style="max-width:420px;margin:20px auto;background:#FFF8E7;border:1.5px solid #D4AF37;border-radius:18px;padding:20px;text-align:center"><p style="margin:0;color:#666;font-size:13px">OPay Account</p><h3 style="margin:8px 0">6112227590</h3><p style="margin:0">Name: <b>Fatima Abdulrahman</b></p><button onclick="payWithOpay()" class="opay-btn" style="margin-top:15px">Pay with OPay 💚 - Open OPay App</button><button onclick="copyAcc2()" style="background:#fff;border:1px solid #D4AF37;padding:10px 20px;border-radius:20px;font-weight:700;cursor:pointer;width:100%">Copy Account Number</button></div><p style="font-size:13px;color:#666">After you pay, send receipt on WhatsApp to confirm your order.</p></div>
+<a class="wa-float" href="https://wa.me/2348068075351">💬</a>
+<div class="cart-bar" onclick="openCart()"><div><b>🛒 My Cart</b><br><small id="cartBarText">Tap to view your items</small></div><span id="cartCount">0 items • NGN 0</span></div>
+<div id="overlay" onclick="closeCart()"></div>
+<div class="cart-box" id="cartBox"><div class="cartHead"><h3>Your Cart 👑</h3><button onclick="closeCart()">✕</button></div><div id="cartItems" style="flex:1;overflow-y:auto;padding:15px"></div><div id="cartFoot" style="padding:15px;background:#fff;border-top:2px solid #D4AF37;display:none"><div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:12px"><span>Total</span><span id="cartTotal">NGN 0</span></div><button onclick="payWithOpay()" class="opay-btn">Pay with OPay 💚</button><p style="font-size:13px;color:#666;text-align:center">OPay: <b>6112227590</b><br>Name: <b>Fatima Abdulrahman</b></p><button onclick="copyAcc2()" style="background:#FFF8E7;border:1px solid #D4AF37;padding:8px 18px;border-radius:20px;font-weight:700;cursor:pointer;width:100%">Copy Account Number</button><br><br><button onclick="checkoutWhatsApp()" class="wa-checkout-btn">Checkout on WhatsApp</button></div></div>
+<footer>© 2026 Aura by Zahra • Kaduna, Nigeria<br>His Power. Her Grace. Your Royalty 👑</footer>accesskey
+  <script>
+var cart=[];
+function searchProd(){
+var q=document.getElementById('searchInput').value.toLowerCase().trim();
+var items=document.querySelectorAll('.prod');
+var found=0;
+items.forEach(function(p){
+var name=p.querySelector('h3').innerText.toLowerCase();
+if(q==="" || name.includes(q)){p.style.display='';found++;}
+else{p.style.display='none';}
+});
+document.querySelectorAll('.section-title').forEach(function(title){
+var next=title.nextElementSibling;
+var grid=next?next.nextElementSibling:null;
+if(q===""){title.style.display='';if(next)next.style.display='';if(grid)grid.style.display='';return;}
+if(grid && grid.classList.contains('grid')){
+var hasVisible=false;
+grid.querySelectorAll('.prod').forEach(function(pr){if(pr.style.display!=='none')hasVisible=true;});
+if(hasVisible){title.style.display='';if(next)next.style.display='';grid.style.display='';}
+else{title.style.display='none';if(next)next.style.display='none';grid.style.display='none';}
+}
+});
+var noBox=document.getElementById('searchNoResult');
+if(q!=="" && found===0){
+if(!noBox){
+var div=document.createElement('div');
+div.id='searchNoResult';
+div.style.cssText='background:#fff;border:1.5px solid #D4AF37;border-radius:16px;padding:20px;margin:15px;text-align:center';
+div.innerHTML='<div style="font-size:35px">🔍✨</div><h3>We haven\'t add this scent yet 👑</h3><p style="color:#666;font-size:14px">But we can get it for you. Send the name on WhatsApp.</p><a href="https://wa.me/2348068075351?text=Hi Aura by Zahra, I searched for '+q+' but I did not see it. Can you get it for me?" style="display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:25px;font-weight:800;text-decoration:none;margin-top:10px">Ask on WhatsApp 💬</a>';
+var searchInput=document.getElementById('searchInput');
+searchInput.parentNode.parentNode.insertBefore(div, searchInput.parentNode.nextSibling);
+noBox=div;
+}
+noBox.style.display='block';
+} else {
+if(noBox) noBox.style.display='none';
+}
+}
+function filterCat(cat,btn){
+document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+var items=document.querySelectorAll('.prod');
+var shown=0;
+items.forEach(function(p){
+if(cat==='all' || p.getAttribute('data-category')===cat){p.style.display='';shown++;}
+else{p.style.display='none';}
+});
+document.querySelectorAll('.section-title').forEach(function(title){
+var next=title.nextElementSibling;
+var grid=next?next.nextElementSibling:null;
+if(cat==='all'){title.style.display='';if(next)next.style.display='';if(grid)grid.style.display='';return;}
+if(grid && grid.classList.contains('grid')){
+var hasVisible=false;
+grid.querySelectorAll('.prod').forEach(function(pr){if(pr.style.display!=='none')hasVisible=true;});
+if(hasVisible){title.style.display='';if(next)next.style.display='';grid.style.display='';}
+else{title.style.display='none';if(next)next.style.display='none';grid.style.display='none';}
+}
+});
+document.getElementById('noResult').style.display = shown===0 ? 'block' : 'none';
+}
+function changeQty(id,d){var el=document.getElementById(id);var v=parseInt(el.innerText)+d;if(v<1)v=1;el.innerText=v;}
+function addToCart(name,price,qid,btn){
+var qty=parseInt(document.getElementById(qid).innerText);
+var imgSrc='';try{imgSrc=btn.closest('.prod').querySelector('img').src;}catch(e){}
+var found=null;for(var i=0;i<cart.length;i++){if(cart[i].name===name){found=cart[i];}}
+if(found){found.qty=found.qty+qty;if(imgSrc)found.img=imgSrc;}else{cart.push({name:name,price:price,qty:qty,img:imgSrc});}
+updateCart();
+try{
+var prod=btn.closest('.prod');var img=prod.querySelector('img');var r=img.getBoundingClientRect();var cartBar=document.querySelector('.cart-bar');var cr=cartBar.getBoundingClientRect();
+var fly=document.createElement('img');fly.src=img.src;fly.className='fly';fly.style.left=r.left+'px';fly.style.top=r.top+'px';fly.style.width=r.width+'px';fly.style.height=r.height+'px';document.body.appendChild(fly);
+setTimeout(function(){fly.style.left=(cr.left+cr.width-60)+'px';fly.style.top=(cr.top+5)+'px';fly.style.width='50px';fly.style.height='50px';fly.style.opacity='0.3';fly.style.borderRadius='50%';},20);
+setTimeout(function(){fly.remove();openCart();},850);
+}catch(e){}
+var t=document.getElementById('toast');t.innerText='👑 '+name+' added to cart';t.style.display='block';setTimeout(function(){t.style.display='none';},2000)
+}
+function updateCart(){var total=0;var count=0;var html='';for(var i=0;i<cart.length;i++){var it=cart[i];var sub=it.price*it.qty;total+=sub;count+=it.qty;html+='<div class="cartItem"><img src="'+it.img+'"><div class="cartItemInfo"><b>'+it.name+'</b><small>NGN '+it.price.toLocaleString()+' each</small><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button onclick="changeCartQty('+i+',-1)" style="background:#FFF8E7;border:1px solid #D4AF37;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:800">-</button><b>'+it.qty+'</b><button onclick="changeCartQty('+i+',1)" style="background:#FFF8E7;border:1px solid #D4AF37;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:800">+</button></div><button onclick="removeItem('+i+')" style="color:red;font-size:12px;background:none;border:none;cursor:pointer;margin-top:4px">Remove ✕</button></div><b>NGN '+sub.toLocaleString()+'</b></div>';}
+if(count===0){document.getElementById('cartItems').innerHTML='<div style="text-align:center;padding:40px 10px;color:#888"><div style="font-size:50px">🛒</div><h3>Your cart is empty</h3><p>Add a royal scent 👑</p></div>';document.getElementById('cartFoot').style.display='none';}else{document.getElementById('cartItems').innerHTML=html;document.getElementById('cartFoot').style.display='block';}
+document.getElementById('cartCount').innerHTML=count+' items • NGN '+total.toLocaleString();
+document.getElementById('cartTotal').innerHTML='NGN '+total.toLocaleString();
+document.getElementById('cartBarText').innerText=count>0?"You have "+count+" item(s) - Tap to view":"Tap to view your items";
+}
+function payWithOpay(){
+if(cart.length===0){navigator.clipboard.writeText('6112227590');alert('Account copied!\nOPay: 6112227590\nName: Fatima Abdulrahman\n\nWe go open OPay app now, just paste the number and pay.');window.location.href='opay://';return;}
+var total=0;for(var i=0;i<cart.length;i++){total=total+cart[i].price*cart[i].qty;}
+navigator.clipboard.writeText('6112227590');
+alert('Total: NGN '+total.toLocaleString()+'\n\nAccount copied!\nOPay: 6112227590\nName: Fatima Abdulrahman\n\nWe go open OPay app now, just paste the number and pay. After you pay, send receipt on WhatsApp.');
+window.location.href='opay://';
+setTimeout(function(){window.open('https://opayweb.com','_blank');},800);
+}
+function changeCartQty(a,b){cart[a].qty+=b;if(cart[a].qty<1) cart.splice(a,1);updateCart();}
+function removeItem(index){cart.splice(index,1);updateCart();}
+function openCart(){document.getElementById('cartBox').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeCart(){document.getElementById('cartBox').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function toggleCart(){openCart();}
+function copyAcc2(){navigator.clipboard.writeText('6112227590').then(function(){alert('Account number copied: 6112227590');});}
+function checkoutWhatsApp(){if(cart.length===0){alert('Your cart is empty');return;}var msg='Hi Aura by Zahra, I want to order:%0A';var total=0;for(var i=0;i<cart.length;i++){msg=msg+'- '+cart[i].name+' x '+cart[i].qty+' = NGN '+(cart[i].price*cart[i].qty).toLocaleString()+'%0A';total=total+cart[i].price*cart[i].qty;}msg=msg+'Total: NGN '+total.toLocaleString();window.open('https://wa.me/2348068075351?text='+msg,'_blank');}
+updateCart();
+</script>
+<div id="welcomePopup" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter: blur(8px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;">
+<div id="welcomeBox" style="background:#fff8e7;border:2px solid #d4af37;border-radius:20px;padding:25px;text-align:center;max-width:320px;width:100%;">
+<img src="aura-logo.png" style="width:80px;height:80px;border-radius:50%;margin-bottom:10px;">
+<div style="font-size:40px;">👸🏽🤴🏽✨</div>
+<h2 id="welcomeTitle" style="color:#8a6d00;margin:10px 0;">Welcome to Aura by Zahra 👑</h2>
+<p id="welcomeText" style="color:#444;font-size:17px;line-height:1.6;">Where every Royal finds their glow.<br><br>Explore 😉 and treat yourself,<br>you deserve it ❤️✨</p>
+<button onclick="closeWelcome()" style="background:#d4af37;color:white;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;font-size:16px;margin-top:10px;">Explore ✨</button>
+</div></div>
+<script>
+function closeWelcome(){
+document.getElementById('welcomePopup').style.display='none';
+try{ localStorage.setItem('auraWelcomeDate', new Date().toDateString()); }catch(e){}
+}
+  (function(){
+var d=new Date();
+var today=d.toDateString();
+var lastShown=null;
+try{ lastShown=localStorage.getItem('auraWelcomeDate'); }catch(e){}
+if(lastShown===today){
+document.getElementById('welcomePopup').style.display='none';
+  return;
+}
+ if(d.getDate()===1){
+document.getElementById('welcomeTitle').innerHTML='Happy New Month, My Royal 👑🎉';
+document.getElementById('welcomeText').innerHTML='New month, new glow, new blessings. May this month bring you beauty, favour and plenty money. Come explore — your next favourite is waiting for you.';
+document.getElementById('welcomeBox').style.background='#ffeaf2';
+document.getElementById('welcomeBox').style.border='2px solid #e75480';
+}
+})();
+</script>
+</body>
+</html>
